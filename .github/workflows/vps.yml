@@ -9,7 +9,7 @@ on:
 jobs:
   vps:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 9000000000000000000000000000000000
 
     steps:
       - name: System Information
