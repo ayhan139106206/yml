@@ -1,0 +1,35 @@
+
+name: USA Free VPS
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+
+jobs:
+  vps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+
+    steps:
+      - name: System Information
+        run: |
+          echo "VPS Location: USA (runner region not guaranteed)"
+          echo "Public IP:"
+          curl -4 https://api.ipify.org
+          echo
+          echo "SSH Port: 22"
+
+      - name: Install Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openssh-client curl
+
+      - name: Display VPS Details
+        run: |
+          echo "VPS environment ready"
+          echo "IP address:"
+          curl -4 -s https://api.ipify.org
+          echo
+          echo "Default SSH port: 22"
+          echo "Note: GitHub runner is temporary."
